@@ -6,3 +6,7 @@ This course is being taught following two terms of Ruby. It also happens to be t
 
 This course utilized PHPStorm from JetBrains. I really enjoyed using this IDE because it allows you to launch the web application from the IDE and open it in your browser for testing and debugging purposes. 
 
+# The Quarter's Project
+
+The class project right now is creating a rails web application for information and shopping. We're running locally right now, our instructor is unsure if we're going to deploy to a live server. 
+
