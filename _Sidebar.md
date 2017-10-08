@@ -4,3 +4,4 @@
     1. [ASP.NET Core 2.0 MVC Web Applications](https://github.com/dengsauve/College-Work/wiki/.NET-Core-2.0#aspnet-core-20-mvc-web-applications)
         1. [Creating a .NET Core MVC Web Application Using Visual Studio 2017](https://github.com/dengsauve/College-Work/wiki/.NET-Core-2.0#creating-a-net-core-mvc-web-application-using-visual-studio-2017)
         2. [Editing the .NET Core Web App](https://github.com/dengsauve/College-Work/wiki/.NET-Core-2.0#editing-the-net-core-web-app)
+        3. [Navigating Visual Studio 2017 CE]()
