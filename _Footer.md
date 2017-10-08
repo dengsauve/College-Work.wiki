@@ -1,0 +1,1 @@
+**Disclaimer:** These are my notes on classes I'm taking. While I certainly do my best to maintain decent grammatical structure, adhere to programming best practices, and overall make these notes useful, these aren't meant to be full tutorials. The code and methodology shouldn't be used in production code (most likely).
