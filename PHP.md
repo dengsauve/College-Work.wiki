@@ -1,3 +1,17 @@
 # Introduction
 
 This class follows the same track as Rails and .NET Core right now, developing a web application that makes a market place and information center.
+
+## Basic User Registration
+#### Notes on 11-14 Class (Registration)
+
+1. Need to grab username, email, password, and password confirm from client.
+2. Check
+    1. username exists and is unique
+    2. email is indeed an email address
+    3. password and password confirm match, and that they are of valid password format.
+3. Encrypt user password for insertion to db `$ePassword = password_hash( $password, PASSWORD_DEFAULT );`
+4. Add user to db 
+    1. `insert into users (id, email, name, password) values (null, $email, $name, $ePassword);`
+    2. Execute query
+5. 
