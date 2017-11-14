@@ -10,3 +10,6 @@ This course utilized PHPStorm from JetBrains. I really enjoyed using this IDE be
 
 The class project right now is creating a rails web application for information and shopping. We're running locally right now, our instructor is unsure if we're going to deploy to a live server. 
 
+## 
+###### Notes on 11-14
+Discussed more authentication
