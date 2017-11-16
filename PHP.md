@@ -26,9 +26,19 @@ This class follows the same track as Rails and .NET Core right now, developing a
 1. Create `logout.php`
 2. Enter the Following (n.b. login.php can be substituted.)
 
+##### logout.php
+
     <?php
-    
-    session_start();
-    session_destroy;
-    header( "Location: /login.php" );
+        session_start();
+        session_destroy;
+        header( "Location: /login.php" );
+    ?>
+
+3. Create as a link on web page.
+
+## Checking for a logged in user
+
+1. Use `isset($_SESSION['yourVarHere'])` to check if a session variable (cookie) has been set.
+    1. This returns a boolean on whether or not a value exists.
+2. Use this check for logic on making login/logout buttons appear.
 
