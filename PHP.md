@@ -61,3 +61,13 @@ This class follows the same track as Rails and .NET Core right now, developing a
 
 1. Just because a "1" code was returned doesn't mean the email will reach the destination.
 2. All headers must have a \r\n return newline at the end. This is part of SMTP (Simple Mail Transfer Protocol).
+
+## Creating an Email Address on DreamHost
+
+1. Go to Mail > Manage Email from Dashboard
+2. Choose your domain and click 'Create New Email Address'
+3. Give it a name.
+4. Generate new login (uname + pwd)
+5. Leave the rest as defaults and click 'Create Address'
+
+
