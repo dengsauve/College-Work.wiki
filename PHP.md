@@ -19,3 +19,16 @@ This class follows the same track as Rails and .NET Core right now, developing a
         `if( $result->num_rows == 0 )// This ensures no previous records were affected.`
 5. If the query is successful, set the `$_SESSSION["var"]` variables (cookies) for username and email.
 6. Redirect to Home page, or wherever.
+
+## Ending a User Session
+###### Notes on 11-15 Lecture
+
+1. Create `logout.php`
+2. Enter the Following (n.b. login.php can be substituted.)
+
+    <?php
+    
+    session_start();
+    session_destroy;
+    header( "Location: /login.php" );
+
