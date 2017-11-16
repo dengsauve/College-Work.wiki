@@ -29,9 +29,9 @@ This class follows the same track as Rails and .NET Core right now, developing a
 ##### logout.php
 
     <?php
-        session_start();
-        session_destroy;
-        header( "Location: /login.php" );
+      session_start();
+      session_destroy;
+      header( "Location: /login.php" );
     ?>
 
 3. Create as a link on web page.
@@ -42,3 +42,22 @@ This class follows the same track as Rails and .NET Core right now, developing a
     1. This returns a boolean on whether or not a value exists.
 2. Use this check for logic on making login/logout buttons appear.
 
+## Emailing with PHP
+
+    <?php
+      
+      $to = "dengsauve@yahoo.com";
+      $subject = "Test Email";
+      $message = "Hello Dennis";
+      $headers = "From: phpprod@dennissauve.com\r\n";
+      
+      $sent = mail( $to, $subject, $message, $headers );
+      echo "Mail was sent: $sent";
+    
+    ?>
+
+
+###### Some notes on PHP Emailing
+
+1. Just because a "1" code was returned doesn't mean the email will reach the destination.
+2. All headers must have a \r\n return newline at the end. This is part of SMTP (Simple Mail Transfer Protocol).
