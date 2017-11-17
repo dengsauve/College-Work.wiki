@@ -12,7 +12,7 @@ This class follows the same track as Rails and .NET Core right now, developing a
     2. email is indeed an email address
     3. password and password confirm match, and that they are of valid password format.
 3. Encrypt user password for insertion to db `$ePassword = password_hash( $password, PASSWORD_DEFAULT );`
-4. Add user to db 
+4. Add user to db
     1. `insert into users (id, email, name, password) values ('null', '$email', '$name', '$ePassword');`
     2. Execute query
     3. Check success:
@@ -45,17 +45,18 @@ This class follows the same track as Rails and .NET Core right now, developing a
 ## Emailing with PHP
 
     <?php
-      
+
       $to = "dengsauve@yahoo.com";
       $subject = "Test Email";
       $message = "Hello Dennis";
       $headers = "From: phpprod@dennissauve.com\r\n";
-      
+      // add a blind carbon copy
+      $headers .= "BCC: dave.jones@SCC.SPOKANE.EDU\r\n";
+
       $sent = mail( $to, $subject, $message, $headers );
       echo "Mail was sent: $sent";
-    
-    ?>
 
+    ?>
 
 ###### Some notes on PHP Emailing
 
@@ -70,4 +71,55 @@ This class follows the same track as Rails and .NET Core right now, developing a
 4. Generate new login (uname + pwd)
 5. Leave the rest as defaults and click 'Create Address'
 
+## Sending an email from a link on the page
 
+###### Notes from 11-16 Lecture
+
+    <?php
+      session_start();
+
+      include 'templates/functions.php'
+      $db = db_connect();
+
+      // Grab restaurant id
+      $id = mysqli_real_escape_string( $db, $\_GET["id"] );
+
+      // Grab restaurant information
+      $sql = "select * from restaurants where id=$id";
+      $result = $db->query($sql);
+      list($all, $variables) = $result->fetch_row();
+
+      // Grab users that are subscribed to newsletter
+      $sql = "select * from users where newsletter=1";
+      $result = $db->query($sql);
+
+      // Iterate through all results to email.
+      while( list($user, $variables) = $result->fetch_row() ){
+
+        // Heredoc for large message
+        $message =<<<END_OF_MESSAGE
+          Hello $username,
+          Here is the latest blog for your entertainment.
+
+          $name
+          Located At: $Location
+          ...
+          $last_variable
+
+        END_OF_MESSAGE
+
+        $to = $user_email;
+        $subject = "New Restaurant: $name";
+        $headers = "From: info@phpdev.repeateats.com\r\n";
+        $headers .= "BBC: dave.jones@SCC.SPOKANE.EDU";
+
+        // Send the email to user
+        $sent = mail($to, $subject, $message, $headers);
+      }
+
+      // Redirect back to restaurant page
+      ob_end_clean()
+      header("Location:/restaurant.php?id=$id");
+    ?>
+
+The above is a simple and effective way to send emails with a large message.
