@@ -49,7 +49,8 @@ This class follows the same track as Rails and .NET Core right now, developing a
       $to = "dengsauve@yahoo.com";
       $subject = "Test Email";
       $message = "Hello Dennis";
-      $headers = "From: phpprod@dennissauve.com\r\n";
+      // The name and email address need to be separated to avoid the spam folder.
+      $headers = "From: PHPprod <phpprod@dennissauve.com>\r\n";
       // add a blind carbon copy
       $headers .= "BCC: dave.jones@SCC.SPOKANE.EDU\r\n";
 
